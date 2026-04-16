@@ -14,11 +14,16 @@ public class PersonService {
     @Autowired
     private PersonRepository personRepository;
 
-      public List<Person> findPersons(String keyword){
+    public List<Person> findPersons(String keyword){
         if(keyword == null || keyword.trim().isEmpty()){
             return personRepository.findAll();
         }
         return personRepository.findByFirstNameContainingIgnoreCaseOrMiddleLastNameContainingIgnoreCase(keyword, keyword);
     }
+
+    public void savePerson(Person person){
+        personRepository.save(person);
+    }
+
     
 }
