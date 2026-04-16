@@ -1,0 +1,10 @@
+.idea/
+.m2repo/
+.setting/
+.vscode/
+
+build/
+target/
+
+.classpath
+.project
