@@ -6,8 +6,12 @@
     <title>Upload File</title>
 </head>
 <body>
-	<form th:action="@{/upload-file}" th:object="${file}" method="post" enctype="multipart/form-data">
-		<input type="file">
+	<form th:action="@{/persons/upload-file}" th:object="${file}" method="post" enctype="multipart/form-data">
+		<input type="file" name="file">
+		<button type="submit">Upload</button>
+	</form>
+		<form th:action="@{/persons/upload-files}" th:object="${files}" method="post" enctype="multipart/form-data">
+		<input type="file" name="files" multiple>
 		<button type="submit">Upload</button>
 	</form>
 
