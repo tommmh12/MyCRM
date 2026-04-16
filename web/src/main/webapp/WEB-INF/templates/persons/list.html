@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persons</title>
+   
+    <link rel="stylesheet" th:href="@{/resources/css/person.css}">
+</head>
+<body>
+    
+    <div class="page">
+        <h1>Danh sách Persons</h1>
+          <form th:action="@{/persons}" method="get" >
+            <input
+                type="text"
+                name="keyword"
+                placeholder="Nhap ten can tim"
+                th:value="${keyword}">
+
+            <button type="submit">Search</button>
+            <a th:href="@{/persons}">Reset</a>
+            </form>
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th >First Name</th>
+                    <th>Middle and Lastname</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="person : ${persons}">
+                    <td th:text="${person.id}"></td>
+                    <td th:text="${person.firstName}"></td>
+                    <td th:text="${person.middleLastName}"></td>
+                </tr>
+                </tbody>
+            </table>
+    </div>
+<script th:src="@{/resources/js/person.js}"></script>
+</body>
+</html>

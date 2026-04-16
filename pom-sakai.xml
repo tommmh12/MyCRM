@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>my.project.springmvc</groupId>
+	<artifactId>mycrm</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<packaging>pom</packaging>
+	<name>sakai-spring-maven-archetype</name>
+	<description>Archetype to generate a project with sakai and spring</description>
+
+    <!-- Place the source of this project with Sakai's source -->
+    <parent>
+        <groupId>org.sakaiproject</groupId>
+        <artifactId>master</artifactId>
+        <version>25.1</version>
+        <relativePath>../master/pom.xml</relativePath>
+    </parent>
+
+	<dependencyManagement>
+		<dependencies>
+
+			<!-- project dependencies -->
+			<dependency>
+				<groupId>my.project.springmvc</groupId>
+				<artifactId>mycrm-api</artifactId>
+				<version>0.0.1-SNAPSHOT</version>
+				<scope>provided</scope>
+			</dependency>
+
+			<dependency>
+				<groupId>my.project.springmvc</groupId>
+				<artifactId>mycrm-impl</artifactId>
+				<version>0.0.1-SNAPSHOT</version>
+				<scope>runtime</scope>
+			</dependency>
+
+		</dependencies>
+	</dependencyManagement>
+	<properties>
+        <sakai.kernel.version>25.1</sakai.kernel.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <spring.version>5.3.39</spring.version>
+        <spring.security.version>5.7.14</spring.security.version>
+        <spring.data.commons.version>2.5.12</spring.data.commons.version>
+        <spring.data.jpa.version>2.5.12</spring.data.jpa.version>
+        <module.version>0.0.1-SNAPSHOT</module.version>
+        <thymeleaf.version>3.0.15.RELEASE</thymeleaf.version>
+        
+        <!-- More -->
+        <sakai.log4j.version>2.24.3</sakai.log4j.version>
+        <sakai.slf4j.version>1.7.36</sakai.slf4j.version>
+        <sakai.poi.version>5.4.1</sakai.poi.version>
+	</properties>
+
+<!--	<repositories>-->
+<!--		<repository>-->
+<!--			<id>sakai-maven</id>-->
+<!--			<name>Sakai Maven Repo</name>-->
+<!--			<layout>default</layout>-->
+<!--			<url>http://source.sakaiproject.org/maven2</url>-->
+<!--			<releases>-->
+<!--			</releases>-->
+<!--			<snapshots>-->
+<!--				<enabled>false</enabled>-->
+<!--			</snapshots>-->
+<!--		</repository>-->
+<!--	</repositories>-->
+
+<!--	<pluginRepositories>-->
+<!--		<pluginRepository>-->
+<!--			<id>Sakai Plugin Repo</id>-->
+<!--			<url>http://source.sakaiproject.org/maven2</url>-->
+<!--			<releases>-->
+<!--			</releases>-->
+<!--			<snapshots>-->
+<!--				<enabled>false</enabled>-->
+<!--			</snapshots>-->
+<!--		</pluginRepository>-->
+<!--	</pluginRepositories>-->
+
+	<repositories>
+	  <repository>
+	    <id>xmyworkspace-repo</id>
+	    <url>https://xmyworkspace.com/maven</url>
+	  </repository>
+	</repositories>
+
+
+  <modules>
+    <module>api</module>
+	<module>common</module>
+    <module>impl</module>
+    <module>jpa</module>
+    <module>biz</module>
+    <module>pack</module>
+	<module>controller</module>
+	<module>tool</module>
+<!-- 	<module>web</module> -->
+  </modules>
+  
+</project>
