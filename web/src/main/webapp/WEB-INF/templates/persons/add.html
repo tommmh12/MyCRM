@@ -1,11 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
 <body>
-  
+    <form th:action="@{/persons/save}" th:object="${person}" method="post">        
+        <h2>Thêm 1 Person</h2>
+        <div>
+            <label for="">Firstname</label>
+            <input type="text" th:field="*{firstName}" >
+        </div>
+        <div>
+            <label for="">Middle and Last name</label>
+            <input type="text" th:field="*{middleLastName}">
+        </div>
+        <button type="submit">Save</button>
+    </form>
+
 </body>
 </html>
